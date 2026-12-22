@@ -1,0 +1,16 @@
+# getwordvale.com (Codex için)
+
+Bu depo Wordvale uygulamasının canlı sitesidir (GitHub Pages, alan adı Cloudflare'de). Push edilen her değişiklik birkaç dakikada yayına çıkar; bu yüzden sayfa değişikliklerini yayınlamadan önce sahibin (Emre Özbaş) onayını al.
+
+Projenin tam devir teslim raporu uygulama deposunda: `TheNoxborne/wordvale-app` → `AGENTS.md`. Önce onu oku.
+
+Sayfalar:
+- `index.html`: tanıtım sayfası.
+- `seviye-testi/`: web seviye testi; 5 harfli kod üretir, uygulamada girilince seviye ve plan açılır. Uygulamalar yayına çıkınca içindeki `APPSTORE` ve `PLAY` bağlantıları doldurulacak.
+- `gizlilik.html`: KVKK aydınlatma metni. Uygulama yeni veri toplarsa bu sayfayı, Play veri güvenliğini ve App Store gizlilik etiketini birlikte güncelle.
+- `kullanim-kosullari.html`: satıcı bilgisi (`#satici`, adres henüz eklenmedi), fiyatlar, otomatik yenileme, cayma (`#cayma`), iade ve şikâyet.
+- `hesap-silme.html`: Play'in istediği hesap silme sayfası.
+- `destek.html`, `404.html`, `app-ads.txt` (AdMob), `CNAME`, `robots.txt`, `sitemap.xml`.
+- `play/`: mağaza görselleri. `ios-6.9-*.png` ve `ios-6.3-*.png` App Store yüklemesi için geçici kondu; kaldırılabilir.
+
+Uygulama deposundaki `site/` klasörü eski bir kopyadır; değişiklikleri burada yap.
