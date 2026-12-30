@@ -44,6 +44,9 @@ p{color:var(--grey);margin:0 0 12px}b{color:var(--ink)}
 .big{font-size:56px;font-weight:900;line-height:1;color:#3a2d80;margin:6px 0}
 .code{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:3px dashed #3a2d80;color:var(--dark);border-radius:18px;padding:14px;font:900 34px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;margin:10px 0}
 .code button{font:800 14px Nunito,system-ui,sans-serif;letter-spacing:0;background:var(--bg);color:#fff;border:0;border-radius:12px;padding:8px 12px;cursor:pointer}
+.offer-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--card2)}
+.offer-row code{font:800 15px ui-monospace,monospace;color:var(--dark);letter-spacing:0}
+.offer-row a{font-size:13px;font-weight:800;color:#3a2d80;white-space:nowrap}
 .locked{display:flex;gap:12px;align-items:center;background:var(--card2);border-radius:16px;padding:12px 14px;margin:8px 0}
 .locked b{filter:blur(6px);user-select:none}
 ol{color:var(--grey);padding-left:22px;margin:6px 0 0}li{margin:4px 0}
@@ -59,8 +62,8 @@ ol{color:var(--grey);padding-left:22px;margin:6px 0 0}li{margin:4px 0}
 <script>
 (function () {
 "use strict";
-// Store links: fill these in once the app is live. Until then the buttons say "Yakında".
-var APPSTORE = "", PLAY = "";
+// App Store is live; Google Play will be linked after production release.
+var APPSTORE = "https://apps.apple.com/tr/app/id6840792688", PLAY = "";
 var CEFR = ["A1", "A2", "B1", "B2"], LETTERS = ["A", "B", "C", "D", "E"];
 var EXAMS = [["YÖKDİL/1", "Şubat 2027"], ["YDS/1", "Mart 2027"], ["YÖKDİL/2", "Temmuz 2027"], ["YDS/2", "Kasım 2027"]];
 var TARGETS = [50, 60, 65, 70, 80, 90], MINUTES = [15, 30, 45, 60];
@@ -149,6 +152,12 @@ function storeBtn(url, name) {
   return h("a", { class: "btn" + (name === "Google Play" ? " dark" : ""), href: url || "#", "aria-disabled": url ? null : "true", target: "_blank", rel: "noopener",
     onclick: function () { track("store_click_" + (name === "App Store" ? "ios" : "android")); }, text: url ? name + "'dan indir" : name + " · yakında" });
 }
+function iosOffer(label, amount, offerCode) {
+  return h("div", { class: "offer-row" }, [
+    h("span", {}, [h("b", { text: label + " · " + amount }), h("br"), h("code", { text: offerCode })]),
+    h("a", { href: "https://apps.apple.com/redeem?ctx=offercodes&id=6840792688&code=" + offerCode, target: "_blank", rel: "noopener", text: "Apple'da kullan" })
+  ]);
+}
 function result() {
   var correct = 0; Q.forEach(function (q, j) { if (st.ans[j] === q.a) correct++; });
   var lv = placement(), c = code(lv, correct);
@@ -168,6 +177,14 @@ function result() {
       var b = e.currentTarget;
       try { navigator.clipboard.writeText(c).then(function () { b.textContent = "Kopyalandı"; }); } catch (x) {}
     } })]),
+    h("section", { class: "card" }, [
+      h("h2", { text: "iPhone'da ilk döneme %20 indirim" }),
+      h("p", { class: "small", text: "Yeni aboneler için. İstediğin paketi seçip kodu Apple'da kullan." }),
+      iosOffer("Aylık", "95,99 TL", "TEST20AY"),
+      iosOffer("6 aylık", "399,99 TL", "TEST20ALTI"),
+      iosOffer("Yıllık", "599,99 TL", "TEST20YIL"),
+      h("p", { class: "small", style: "margin:10px 0 0", text: "Türkiye App Store'da her kod 500 kullanımla sınırlıdır. İndirim ilk ödeme dönemi için geçerlidir; iptal edilmezse abonelik sonraki dönemlerde normal fiyattan yenilenir. Ödemeden önce Apple'ın gösterdiği koşulları kontrol et." })
+    ]),
     h("ol", {}, [h("li", { text: "Wordvale'i ücretsiz indir." }), h("li", { text: "Açılışta “Seviye testini web'de çözdüm, kodum var”a dokun." }), h("li", { text: "Kodu yaz; seviyen ve planın hemen açılsın." })]),
     storeBtn(APPSTORE, "App Store"),
     storeBtn(PLAY, "Google Play"),
