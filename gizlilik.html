@@ -51,6 +51,7 @@
 <tr><td>Supabase (sunucu hizmeti, bizim adımıza veri işleyen)</td><td>Giriş, ilerleme yedeği, hatalı soru bildirimleri, satın alma doğrulaması</td><td>Almanya (Frankfurt, AB)</td></tr>
 <tr><td>Apple</td><td>Apple ile giriş, App Store ödemeleri ve doğrulaması</td><td>ABD ve diğer ülkeler</td></tr>
 <tr><td>Google</td><td>Google ile giriş, Google Play ödemeleri ve doğrulaması, AdMob reklamları, onay verirsen Google Analytics ile site ölçümü, destek e-postalarının barındırıldığı e-posta hizmeti</td><td>ABD ve diğer ülkeler</td></tr>
+<tr><td>Cloudflare (web analizi)</td><td>Çerez kullanmadan toplu sayfa görüntüleme ve ziyaret istatistikleri</td><td>ABD ve diğer ülkeler</td></tr>
 <tr><td>GitHub (web sitesinin barındırıldığı hizmet)</td><td>getwordvale.com sayfalarını sunmak; sunucu teknik kayıt olarak ziyaretçinin IP adresini kısa süre tutabilir</td><td>ABD ve diğer ülkeler</td></tr>
 <tr><td>Yetkili kamu kurumları</td><td>Yalnızca yasal bir zorunluluk olduğunda</td><td>Türkiye</td></tr>
 </table>
@@ -58,7 +59,8 @@
 <h2>Reklamlar</h2>
 <p>Ücretsiz sürümde Google'ın reklam hizmeti <b>Google AdMob</b> ile reklam gösterilir: bir çalışma durağını bitirdiğinde tam ekran reklam ve isteğe bağlı olarak izleyebileceğin ödüllü reklam. Reklamlar her ülkede <b>kişiselleştirilmemiş</b> olarak istenir; ilgi alanlarına göre hedefleme yapılmaz ve iPhone'da reklam kimliğine (IDFA) erişilmez. Reklamın gösterilebilmesi, sıklığının sınırlanması ve sahteciliğin önlenmesi için Google cihaz ve uygulama bilgilerini (cihaz türü, Android'de reklam kimliği, yaklaşık konum için IP adresi, reklamla etkileşim, hata kayıtları) işleyebilir; bu işleme <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın gizlilik kurallarına</a> tabidir. Android'de reklam kimliğini telefonunun Ayarlar &gt; Gizlilik &gt; Reklamlar bölümünden silebilirsin. Avrupa Birliği ve Birleşik Krallık'ta reklamdan önce Google'ın onay formu gösterilir. Premium abonelerde reklam yüklenmez.</p>
 <h2>Web sitesi ve seviye testi</h2>
-<p>İzin verirsen Google Analytics çerezleriyle ziyaretleri, sayfa görüntülemelerini ve seviye testinin başlatılması, tamamlanması ve mağaza bağlantılarına tıklanması gibi olayları ölçeriz. Google cihaz ve tarayıcı bilgilerini ve IP adresini işleyebilir; veriler ABD dahil başka ülkelere aktarılabilir. Ölçüm yalnızca kabul ettiğinde başlar; reddetmek site kullanımını engellemez. Tercihini istediğin zaman aşağıdan değiştirebilirsin. Seviye testinin cevapları, sonuç kodu ve kişisel plan tercihleri Analytics'e gönderilmez; test tarayıcında çalışır ve kayıt gerektirmez. Sonuç kodun yalnızca tarayıcının kendi deposunda saklanır.</p>
+<p>Cloudflare Web Analytics ile çerez veya ziyaretçiyi cihazlar arasında tanıyan bir kimlik kullanmadan site ziyaretleri ve sayfa görüntülemeleri hakkında toplu istatistikler alırız. İnternet bağlantısı veya tarayıcı engelleri nedeniyle bu sayılar tüm ziyaretleri kapsamayabilir.</p>
+<p>İzin verirsen Google Analytics çerezleriyle ziyaretleri, sayfa görüntülemelerini ve seviye testinin başlatılması, tamamlanması ve mağaza bağlantılarına tıklanması gibi olayları ölçeriz. Google cihaz ve tarayıcı bilgilerini ve IP adresini işleyebilir; veriler ABD dahil başka ülkelere aktarılabilir. Google Analytics ölçümü yalnızca kabul ettiğinde başlar; reddetmek site kullanımını engellemez. Tercihini istediğin zaman aşağıdan değiştirebilirsin. Seviye testinin cevapları, sonuç kodu ve kişisel plan tercihleri Analytics'e gönderilmez; test tarayıcında çalışır ve kayıt gerektirmez. Sonuç kodun yalnızca tarayıcının kendi deposunda saklanır.</p>
 <p><button type="button" onclick="window.wordvaleCookieSettings()">Çerez tercihlerini değiştir</button></p>
 <h2>Saklama süreleri ve silme</h2>
 <table>
@@ -91,5 +93,6 @@
     <div class="legal">© 2026 Wordvale · Sorular özgündür; Wordvale'in ÖSYM ile bağlantısı yoktur. YDS ve YÖKDİL ÖSYM'nin sınavlarıdır. Apple ve App Store Apple Inc.'in, Google Play Google LLC'nin markalarıdır.</div>
   </div>
 </footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"dc29166aa7c6465e9dcf5b8130483c76"}'></script>
 </body>
 </html>
